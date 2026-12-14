@@ -13,7 +13,7 @@
 
 ## Prerequisites:
 
-- Maven 3
+- Gradle (wrapper ./gradlew is included)
 - JDK 21
 
 ## How to build:
