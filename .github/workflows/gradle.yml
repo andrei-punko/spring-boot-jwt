@@ -41,6 +41,5 @@ jobs:
             cat oauth-server/build/app.log resource-server/build/app.log
             exit 1
           fi
-          chmod +x func-test/gradlew
-          cd func-test
+            cd func-test
           ./gradlew test --console=plain
