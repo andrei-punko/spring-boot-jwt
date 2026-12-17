@@ -23,3 +23,24 @@ jobs:
 
       - name: Build with Gradle wrapper
         run: ./gradlew build --no-daemon
+
+      - name: Run functional tests
+        run: |
+          java -jar oauth-server/build/libs/oauth-server-0.0.1-SNAPSHOT.jar > oauth-server/build/app.log 2>&1 &
+          APP_PID0=$!
+          java -jar resource-server/build/libs/resource-server-0.0.1-SNAPSHOT.jar > resource-server/build/app.log 2>&1 &
+          APP_PID1=$!
+          trap "kill $APP_PID0 $APP_PID1" EXIT
+          for i in $(seq 1 60); do
+            if curl -s -o /dev/null http://localhost:9090/ && curl -s -o /dev/null http://localhost:9091/; then
+              break
+            fi
+            sleep 1
+          done
+          if ! curl -s -o /dev/null http://localhost:9090/ || ! curl -s -o /dev/null http://localhost:9091/; then
+            cat oauth-server/build/app.log resource-server/build/app.log
+            exit 1
+          fi
+          chmod +x func-test/gradlew
+          cd func-test
+          ./gradlew test --console=plain
