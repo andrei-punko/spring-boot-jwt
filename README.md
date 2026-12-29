@@ -16,7 +16,7 @@ Changes made in this fork:
 
 ## Main building blocks
 
-* `Spring Boot 2.5.15` - go to https://docs.spring.io/spring-boot/docs/2.5.15/reference/htmlsingle/ to learn more about
+* `Spring Boot 2.7.18` - go to https://docs.spring.io/spring-boot/docs/2.7.18/reference/htmlsingle/ to learn more about
   Spring Boot
 * `JSON Web Token` - go to https://jwt.io/ to decode your generated token and learn more
 * `H2 Database Engine` - used for rapid prototyping and development, but not suitable for production at least in most

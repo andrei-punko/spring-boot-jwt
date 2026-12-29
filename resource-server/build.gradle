@@ -29,7 +29,7 @@ dependencies {
 }
 
 springBoot {
-    mainClassName = "by.andd3dfx.ResourceServerApp"
+    mainClass = "by.andd3dfx.ResourceServerApp"
 }
 
 test {

@@ -32,7 +32,7 @@ dependencies {
 }
 
 springBoot {
-    mainClassName = "by.andd3dfx.AuthServerApp"
+    mainClass = "by.andd3dfx.AuthServerApp"
 }
 
 test {
