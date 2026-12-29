@@ -1,4 +1,3 @@
-version: "3"
 services:
   oauth:
     image: oauth-service-app:latest
