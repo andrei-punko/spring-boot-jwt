@@ -3,6 +3,17 @@
 ![Java CI with Gradle](https://github.com/andrei-punko/spring-boot-jwt/workflows/Java%20CI%20with%20Gradle/badge.svg)
 [![Coverage](.github/badges/jacoco.svg)](https://github.com/andrei-punko/spring-boot-jwt/actions/workflows/gradle.yml)
 
+## Fork origin
+
+This repository is a fork of [nydiarra/springboot-jwt](https://github.com/nydiarra/springboot-jwt) — a Spring Boot demo of OAuth2 authorization and resource servers that secure a REST API with JWT. The upstream repository was last updated in June 2023.
+
+Changes made in this fork:
+
+* switched the build from Maven to Gradle (multi-module: `oauth-server`, `resource-server`, `func-test`);
+* migrated to JDK 21 and updated the Gradle wrapper to 8.14.9;
+* added refresh token support, a token enhancer and a `/foos` resource available to any authenticated user;
+* added Spock functional tests, Postman collection, JaCoCo coverage badge and GitHub Actions workflows.
+
 ## Main building blocks
 
 * `Spring Boot 2.5.15` - go to https://docs.spring.io/spring-boot/docs/2.5.15/reference/htmlsingle/ to learn more about
